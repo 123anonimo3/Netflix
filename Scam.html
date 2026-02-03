@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix - Sign In</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background: #000;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Fundo com imagens de filmes */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            opacity: 0.3;
+        }
+
+        .movies-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            grid-template-rows: repeat(4, 1fr);
+            gap: 8px;
+            padding: 0;
+            transform: perspective(1200px) rotateY(-20deg) rotateX(5deg);
+            transform-origin: center center;
+        }
+
+        .movie-poster {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.8) 100%);
+            z-index: -1;
+        }
+
+        .header {
+            padding: 25px 50px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo {
+            color: #e50914;
+            font-size: 45px;
+            font-weight: bold;
+            letter-spacing: -2px;
+        }
+
+        .container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .login-box {
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(10px);
+            padding: 60px 68px 40px;
+            border-radius: 4px;
+            max-width: 450px;
+            width: 100%;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.7);
+        }
+
+        .login-box h1 {
+            color: #fff;
+            font-size: 32px;
+            font-weight: 500;
+            margin-bottom: 28px;
+        }
+
+        .input-group {
+            margin-bottom: 16px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 16px 20px;
+            background: #333;
+            border: none;
+            border-radius: 4px;
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+            transition: background 0.3s;
+        }
+
+        .input-group input::placeholder {
+            color: #8c8c8c;
+        }
+
+        .input-group input:focus {
+            background: #454545;
+        }
+
+        .btn-signin {
+            width: 100%;
+            padding: 16px;
+            background: #e50914;
+            border: none;
+            border-radius: 4px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 24px;
+            margin-bottom: 12px;
+        }
+
+        .btn-signin:hover {
+            background: #f40612;
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            color: #b3b3b3;
+            font-size: 13px;
+        }
+
+        .remember-me input[type="checkbox"] {
+            margin-right: 8px;
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .need-help {
+            color: #b3b3b3;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .need-help:hover {
+            text-decoration: underline;
+        }
+
+        .signup-link {
+            color: #b3b3b3;
+            font-size: 16px;
+            margin-top: 16px;
+        }
+
+        .signup-link a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .signup-link a:hover {
+            text-decoration: underline;
+        }
+
+        .recaptcha-text {
+            color: #8c8c8c;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-top: 16px;
+        }
+
+        .recaptcha-text a {
+            color: #0071eb;
+            text-decoration: none;
+        }
+
+        .recaptcha-text a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .login-box {
+                padding: 40px 30px;
+            }
+
+            .header {
+                padding: 20px 20px;
+            }
+
+            .logo {
+                font-size: 30px;
+            }
+
+            .movies-grid {
+                grid-template-columns: repeat(4, 1fr);
+                grid-template-rows: repeat(5, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background">
+        <div class="movies-grid">
+            <!-- Imagens de filmes/séries populares da Netflix -->
+            <img src="https://image.tmdb.org/t/p/w500/qNBAXBIQlnOThrVvA6mA2B5ggV6.jpg" alt="The Witcher" class="movie-poster">
+            <img src="https://image.tmdb.org/t/p/w500/x2LSRK2Cm7MZhjluni1msVJ3wDF.jpg" alt="Breaking Bad" class="movie-poster">
+            <img src="https://image.tmdb.org/t/p/w500/6kbAMLteGO8yyewYau6bJ683sw7.jpg" alt="Stranger Things" class="movie-poster">
+            <img src="https://image.tmdb.org/t/p/w500/mY7SeH4HFFxW1hiI6cWuwCRKptN.jpg" alt="Money Heist" class="movie-poster">
+            <img src="https://image.tmdb.org/t/p/w500/wRbjVBdDo5qHAEOVYoMWpM58FSA.jpg" alt="Squid Game" class="movie-poster">
+            <img src="https://image.tmdb.org/t/p/w500/ggFHVNu6YYI5L9pCfOacjizRGt.jpg" alt="Black Mirror" class="movie-poster">
+            
+            <img src="https://image.tmdb.org/t/p/w500/lJA2RCMfsWoskqlQhXPSLFQGXEJ.jpg" alt="The Crown" class="movie-poster">
+            <img src="https://image.tmdb.org/t/p/w500/suopoADq0k8YZr4dQXcU6pToj6s.jpg" alt="Narcos" class="movie-poster">
+            <img src="https://image.tmdb.org/t/p/w500/jc2xhu9Osd2CwKWdkOw5EYvTCO0.jpg" alt="Dark" class="movie-poster">
+            <img src="https://image.tmdb.org/t/p/w500/xOjRNnQw5hqR1EULJ2iHkGwJVA4.jpg" alt="Ozark" class="movie-poster">
+            <img src="https://image.tmdb.org/t/p/w500/6cobFZlLNh6TfhD6VZ3pJC0K3ap.jpg" alt="Wednesday" class="movie-poster">
+            <img src="https://image.tmdb.org/t/p/w500/rqeYMLryjcawh2JeRpCVUDXYM5b.jpg" alt="Avatar" class="movie-poster">
+            
+            <img src="https://image.tmdb.org/t/p/w500/muf2ueRqVqOQhhjS6nEJvNhnKFJ.jpg" alt="1899" class="movie-poster">
+            <img src="https://image.tmdb.org/t/p/w500/kOVEVeg59E0wsnXmF9nrh6OmWII.jpg" alt="The Sandman" class="movie-poster">
+            <img src="https://image.tmdb.org/t/p/w500/8c4a8kE7PizaGQQnditMmI1xbRp.jpg" alt="Extraction" class="movie-poster">
+            <img src="https://image.tmdb.org/t/p/w500/qJeU7KM4nT2C1WpOrwPcSDGFUTD.jpg" alt="Peaky Blinders" class="movie-poster">
+            <img src="https://image.tmdb.org/t/p/w500/clnyhPqj1SNgpAdeSS6a6fwE6Bo.jpg" alt="Lucifer" class="movie-poster">
+            <img src="https://image.tmdb.org/t/p/w500/pIkRyD18kl4FhoCNQuWxWu5cBLM.jpg" alt="The Umbrella Academy" class="movie-poster">
+            
+            <img src="https://image.tmdb.org/t/p/w500/n6bUvigpRFqSwmPp1m2YADdbRBc.jpg" alt="Vikings" class="movie-poster">
+            <img src="https://image.tmdb.org/t/p/w500/eU1i6eHXlzMOlEq0ku1Rzq7Y4wA.jpg" alt="Cobra Kai" class="movie-poster">
+            <img src="https://image.tmdb.org/t/p/w500/m0ObOaJBerZ3Unc74l0nMEyfSNV.jpg" alt="You" class="movie-poster">
+            <img src="https://image.tmdb.org/t/p/w500/fuVuDYrs8sxvEolnYr0wCSvtyTi.jpg" alt="The Queen's Gambit" class="movie-poster">
+            <img src="https://image.tmdb.org/t/p/w500/z9gCSwIObDOD2BEtmUwW6OF7loC.jpg" alt="Bridgerton" class="movie-poster">
+            <img src="https://image.tmdb.org/t/p/w500/bQLrHIRNEkE3PdIWQrZHynQZazu.jpg" alt="Sex Education" class="movie-poster">
+        </div>
+    </div>
+    
+    <div class="overlay"></div>
+
+    <div class="header">
+        <div class="logo">NETFLIX</div>
+    </div>
+
+    <div class="container">
+        <div class="login-box">
+            <h1>Sign In</h1>
+
+            <form id="loginForm">
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="emailOrPhone" 
+                        placeholder="Email or phone number"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <input 
+                        type="password" 
+                        id="password" 
+                        placeholder="Password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn-signin">Sign In</button>
+
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox" id="rememberMe">
+                        Remember me
+                    </label>
+                    <a href="#" class="need-help">Need help?</a>
+                </div>
+
+                <div class="signup-link">
+                    New to Netflix? <a href="#">Sign up now</a>.
+                </div>
+
+                <p class="recaptcha-text">
+                    This page is protected by Google reCAPTCHA to ensure you're not a bot. 
+                    <a href="#">Learn more</a>.
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const emailOrPhone = document.getElementById('emailOrPhone').value;
+            const password = document.getElementById('password').value;
+            const rememberMe = document.getElementById('rememberMe').checked;
+            
+            // Guardar dados (opcional - para fins de demonstração)
+            console.log('Email/Phone:', emailOrPhone);
+            console.log('Password:', password);
+            console.log('Remember me:', rememberMe);
+            
+            // Redirecionar para página de erro
+            window.location.href = 'netflix-error.html';
+        });
+    </script>
+</body>
+</html>
